@@ -1,0 +1,159 @@
+/* shreya's world — styles */
+
+/* Figtree (Google Fonts) for everything: Bootstrap reads these variables */
+:root {
+   --bs-font-sans-serif: 'Figtree', sans-serif;
+   --bs-body-font-family: 'Figtree', sans-serif;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+   font-family: 'Figtree', sans-serif;
+}
+
+body {
+   color: #222;
+}
+
+.navbar-brand {
+   font-weight: 300;
+   letter-spacing: -0.02em;
+}
+
+/* white nav links on the black navbar */
+.navbar[data-bs-theme='dark'] {
+   --bs-navbar-color: #fff;
+   --bs-navbar-hover-color: rgba(255, 255, 255, 0.75);
+   --bs-navbar-active-color: #fff;
+}
+
+.navbar .nav-link {
+   text-transform: lowercase;
+}
+
+.archive-menu {
+   max-height: 60vh;
+   overflow-y: auto;
+}
+
+/* ---------- Comic ---------- */
+
+.comic-stage {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 0.75rem;
+}
+
+.comic-frame {
+   /* comic is 717px wide; shown 1.5x = 1076px, plus the white border */
+   max-width: calc(1076px + 2 * 1.25rem);
+   flex: 1 1 auto;
+   min-width: 0;
+   background: #fff;
+   padding: 1.25rem;
+   border-radius: 0.25rem;
+   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.comic-frame img {
+   display: block;
+   width: 100%;
+   height: auto;
+   transition: opacity 0.2s ease;
+}
+
+.comic-frame img.loading {
+   opacity: 0;
+}
+
+.comic-arrow {
+   /* black circle with white arrow (Bootstrap .btn-dark .rounded-circle) */
+   flex: 0 0 auto;
+   width: 3rem;
+   height: 3rem;
+   padding: 0 0 0.3rem;
+   font-size: 2rem;
+   line-height: 1;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+}
+
+.comic-arrow:disabled {
+   opacity: 0.2;
+}
+
+/* text nav under the comic (Bootstrap .btn-dark buttons) */
+.comic-nav .btn {
+   text-transform: lowercase;
+}
+
+.comic-count {
+   display: inline-block;
+   margin: 0 0.75rem;
+   font-size: 4rem; /* 4x the normal 1rem */
+   line-height: 1;
+   font-weight: 700;
+   color: #000;
+   font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Authors ---------- */
+
+.authors {
+   display: flex;
+   justify-content: center;
+   gap: 2.5rem;
+   margin: 3.5rem 0 2rem;
+   padding-top: 2rem;
+   border-top: 1px solid #dee2e6;
+}
+
+.author {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 0.4rem;
+   font-size: 1.05rem;
+   font-weight: 600; /* semi-bold */
+   text-transform: lowercase;
+}
+
+.author img {
+   width: 96px;
+   height: 96px;
+   object-fit: cover;
+   object-position: top;
+   border-radius: 50%;
+}
+
+/* Randal's photo in black and white, to match Shreya's */
+.author img[src$="randy_bio.png"] {
+   filter: grayscale(100%);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+   font-size: 1.09375rem; /* 17.5px */
+   font-weight: 300;
+   overflow-wrap: anywhere;
+}
+
+@media (max-width: 575.98px) {
+   .comic-arrow {
+      width: 2rem;
+      height: 2rem;
+      font-size: 1.4rem;
+   }
+   .comic-stage {
+      gap: 0.25rem;
+   }
+   .comic-frame {
+      padding: 0.5rem;
+   }
+}
